@@ -28,7 +28,7 @@ Notes
 
 - `Categoria` and `CCY` can be empty.
 - Category names are not fully consistent (for example `Europe` and `Europa`) and are cleaned in the notebooks.
-- The same ISIN may appear more than once if the fund is offered by several platforms.
+- Each ISIN appears only once, so `ISIN` can be used as a unique key to join both files.
 
 ## Precios.csv
 
@@ -49,7 +49,12 @@ Notes
 - `Date` is the last trading day of each month, so it can differ between funds for the same month (for example the 29th or the 30th). The notebooks use year and month to align funds.
 - The most recent row of each fund can belong to a month that has not finished yet.
 - Each fund starts at a different date, depending on when it was launched or when data became available.
+- `Peso` is only available from a later date than the prices, so it is empty for the earlier part of each fund's history (about half of the rows).
  
 ## About `Peso`
  
 `Peso` is a signal I calculate with my own function, which is not published in this repository. Higher values point towards buying the fund and lower values towards selling it. In this project it is used as an input feature and as a reference to compare the machine learning models against.
+
+## Note
+
+The data only includes funds that were still available when the database started to be updated. Almost all funds that were closed or merged before 2022 are missing, so results for older periods are biased upwards (survivorship bias). Funds closed since then are included, with their history up to the last available price.

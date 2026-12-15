@@ -11,7 +11,7 @@ This project uses the monthly price history of several thousand investment funds
 - explore and clean the data,
 - build features that describe each fund (returns, volatility, drawdowns, trends, category and so on),
 - train and compare different machine learning methods, alone and in combination,
-- evaluate them in a realistic way, using only information that would have been available at the time of each decision.
+- evaluate them in a realistic way, using only information that would have been available at the time of each decision and comparing funds over the same time periods.
 
 The aim is to learn and to compare approaches honestly, not to build a trading system.
 
